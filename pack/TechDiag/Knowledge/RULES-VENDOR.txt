@@ -248,7 +248,7 @@ REVIEW | DELL-BL-PRO25 | 24/05/2027
 # codes after a BIOS update to 1.12.3 or newer; fixed in 1.23.0 (7350) and 1.19.2 (7450, 7650). Two rules, one per
 # fixed version. The Latitude 7350 Detachable is another model and is not on this page.
 RULE | DELL-BSOD-7350 | ALSO | CANDIDATE | 24/11/2026 | Dell: this model and BIOS are on Dell's list of blue screens after a BIOS update - fixed in BIOS 1.23.0. | Update the BIOS to 1.23.0 or later. | the Dell blue screen list - not read:
-NOTE | DELL-BSOD-7350 | Dell lists blue screens of many stop codes from BIOS 1.12.3 on. A laptop that does not respond: AC on, hold the power button 25 seconds.
+NOTE | DELL-BSOD-7350 | A laptop that does not respond: turn it off, AC on, hold the power button 25 seconds until the charge light blinks white twice.
 WHEN | DELL-BSOD-7350 | pc.model | IN | Dell Latitude 7350
 WHEN | DELL-BSOD-7350 | bios.version | VGE | 1.12.3
 WHEN | DELL-BSOD-7350 | bios.version | VLT | 1.23.0
@@ -256,11 +256,12 @@ SOURCE | DELL-BSOD-7350 | Dell | 000379382 | 21/07/2026 | https://www.dell.com/s
 REVIEW | DELL-BSOD-7350 | 21/07/2027
 
 RULE | DELL-BSOD-7450 | ALSO | CANDIDATE | 24/11/2026 | Dell: this model and BIOS are on Dell's list of blue screens after a BIOS update - fixed in BIOS 1.19.2. | Update the BIOS to 1.19.2 or later. | the Dell blue screen list - not read:
-NOTE | DELL-BSOD-7450 | Dell lists blue screens of many stop codes from BIOS 1.12.3 on. A laptop that does not respond: AC on, hold the power button 25 seconds.
+NOTE | DELL-BSOD-7450 | A laptop that does not respond: turn it off, AC on, hold the power button 25 seconds until the charge light blinks white twice.
 WHEN | DELL-BSOD-7450 | pc.model | IN | Dell Latitude 7450; Dell Latitude 7650
 WHEN | DELL-BSOD-7450 | bios.version | VGE | 1.12.3
 WHEN | DELL-BSOD-7450 | bios.version | VLT | 1.19.2
 SOURCE | DELL-BSOD-7450 | Dell | 000379382 | 21/07/2026 | https://www.dell.com/support/kbdoc/en-us/000379382
+NOTE | DELL-BSOD-7450 | BIOS 1.19.2 is also past the 1.14.1 of Dell's Secure Launch boot loop list.
 REVIEW | DELL-BSOD-7450 | 21/07/2027
 
 # Dell KB 000212463, version 18, last modified 17/05/2026 (found by the night watch 20/11/2026, read first-hand by the
@@ -268,21 +269,23 @@ REVIEW | DELL-BSOD-7450 | 21/07/2027
 # disconnected can stay a long time on "This boot takes longer than usual, please wait" (an Intel ME reinitialization);
 # fixed in BIOS 1.12.0 (Latitude 9330, Dell Pro 13 Premium), 1.15.0 (Latitude 9430), 1.1.6 (Latitude 9440 2-in-1).
 # Dell gives the fixed versions only, so a BIOS below the fixed one is taken as affected. Three rules, one per version.
-RULE | DELL-MEHANG-9330 | ALSO | CANDIDATE | 24/11/2026 | Dell: on this model and BIOS a start can hang long on a message that the boot takes longer than usual - fixed in BIOS 1.12.0. | Update the BIOS to 1.12.0 or later. | the Dell long boot list - not read:
+# Review round 1 (24/11/2026): the Dell Pro 13 Premium PA13250 of the page is left out - its BIOS series is 2.x
+# (2.6.1 in Dell's own 000347876 table), so "1.12.0" cannot be its fixed version (a GAP line in EVIDENCE.txt).
+RULE | DELL-MEHANG-9330 | ALSO | CANDIDATE | 24/11/2026 | Dell: this model and BIOS are on Dell's list of a start that hangs long (the boot takes longer than usual) - fixed in BIOS 1.12.0. | Update the BIOS to 1.12.0 or later. | the Dell long boot list - not read:
 NOTE | DELL-MEHANG-9330 | Dell lists this for the first start after the charger and the battery were both disconnected.
-WHEN | DELL-MEHANG-9330 | pc.model | IN | Dell Latitude 9330; Dell Pro 13 Premium PA13250
+WHEN | DELL-MEHANG-9330 | pc.model | IN | Dell Latitude 9330
 WHEN | DELL-MEHANG-9330 | bios.version | VLT | 1.12.0
 SOURCE | DELL-MEHANG-9330 | Dell | 000212463 | 17/05/2026 | https://www.dell.com/support/kbdoc/en-us/000212463
 REVIEW | DELL-MEHANG-9330 | 17/05/2027
 
-RULE | DELL-MEHANG-9430 | ALSO | CANDIDATE | 24/11/2026 | Dell: on this model and BIOS a start can hang long on a message that the boot takes longer than usual - fixed in BIOS 1.15.0. | Update the BIOS to 1.15.0 or later. | the Dell long boot list - not read:
+RULE | DELL-MEHANG-9430 | ALSO | CANDIDATE | 24/11/2026 | Dell: this model and BIOS are on Dell's list of a start that hangs long (the boot takes longer than usual) - fixed in BIOS 1.15.0. | Update the BIOS to 1.15.0 or later. | the Dell long boot list - not read:
 NOTE | DELL-MEHANG-9430 | Dell lists this for the first start after the charger and the battery were both disconnected.
 WHEN | DELL-MEHANG-9430 | pc.model | IN | Dell Latitude 9430
 WHEN | DELL-MEHANG-9430 | bios.version | VLT | 1.15.0
 SOURCE | DELL-MEHANG-9430 | Dell | 000212463 | 17/05/2026 | https://www.dell.com/support/kbdoc/en-us/000212463
 REVIEW | DELL-MEHANG-9430 | 17/05/2027
 
-RULE | DELL-MEHANG-9440 | ALSO | CANDIDATE | 24/11/2026 | Dell: on this model and BIOS a start can hang long on a message that the boot takes longer than usual - fixed in BIOS 1.1.6. | Update the BIOS to 1.1.6 or later. | the Dell long boot list - not read:
+RULE | DELL-MEHANG-9440 | ALSO | CANDIDATE | 24/11/2026 | Dell: this model and BIOS are on Dell's list of a start that hangs long (the boot takes longer than usual) - fixed in BIOS 1.1.6. | Update the BIOS to 1.1.6 or later. | the Dell long boot list - not read:
 NOTE | DELL-MEHANG-9440 | Dell lists this for the first start after the charger and the battery were both disconnected.
 WHEN | DELL-MEHANG-9440 | pc.model | IN | Dell Latitude 9440 2-in-1
 WHEN | DELL-MEHANG-9440 | bios.version | VLT | 1.1.6

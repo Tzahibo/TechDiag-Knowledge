@@ -2,9 +2,9 @@
 # TECHDIAG-UPDATE.exe installs a pack only when every file of it is here, by its size and SHA-256.
 PACK | TechDiag knowledge pack | 24/11/2026
 FILE | TechDiag/TECHDIAG-LIST.txt | 786138 | 973f84edced67e2fcce1dd51bd51b7388fcced93c43e51dfcc8cf1aee51dfdfc
-FILE | TechDiag/Knowledge/RULES-VENDOR.txt | 31191 | f1847c80e18300809468b7691b8fb39b5e42b076680358621aebd1bdfc7f0e49
+FILE | TechDiag/Knowledge/RULES-VENDOR.txt | 31485 | 330d2640c23f623fe889c0d077bc43a719485a0cc15fa1e358b6da6bc1a980ae
 FILE | TechDiag/Knowledge/TABLES.txt | 35873 | 6232167f8d228f8653b0b44cede8241fcbeb7f3344bd1593fc97f0ae04e6e52c
 FILE | TechDiag/Knowledge/DIAG-CODES.txt | 52809 | 96d21f66d182f5316228c646e2e08efcf8777049110d6fdc0aebc1df1732ae6d
 FILE | TechDiag/Knowledge/SOURCES.txt | 2270 | bf3a9ef63941d3d9a808d4cffc24100c9b0f21413a01e0ff6cc4e4f484b25180
 FILE | README-KNOWLEDGE.md | 1747 | 6d66d59019e3ebe14ce8a631489f25c54a0fbf3f98b6b0ffbe04b8a67db26cc9
-FILE | SHA256SUMS.txt | 580 | f14518939973f92c987e07e9571b7d5b7b1fd09c1f77d8037996cc4821a0e5ed
+FILE | SHA256SUMS.txt | 580 | dc1e1ad4522bc49482f8e224c438eaa3ed9fcaab7034e20105682d8261a453f3
