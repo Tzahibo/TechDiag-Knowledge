@@ -20,7 +20,7 @@
 #   APP   | the name of the app | its version | PROBLEM or CHECK | what happens | what to do
 #   CODE  | the code (0x and 8 digits) | what it means, in a few words
 #
-DATE  | 18/11/2026
+DATE  | 24/11/2026
 #
 # ---- Builds of Windows 11 24H2 (26100), 25H2 (26200) and 26H2 (26300), and of .NET
 # From Microsoft: Windows 11 release information and update history, 15/11/2026.

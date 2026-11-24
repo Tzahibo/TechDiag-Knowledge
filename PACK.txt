@@ -1,2 +1,2 @@
 # The newest TechDiag knowledge pack in this folder. TECHDIAG-UPDATE.exe reads this line.
-PACK | TechDiag-Knowledge-18-11-2026.zip | 18/11/2026 | 6f7f8fb85cc4ec1d8631ecc8eff2af09a988f64d84f982feb9e7b40ce68b26b8
+PACK | TechDiag-Knowledge-24-11-2026.zip | 24/11/2026 | 63a40098105d5069564512cfaca2db6ae2ce703a958c7a21f407e515537cbb07

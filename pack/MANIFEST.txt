@@ -1,10 +1,10 @@
 # MANIFEST.txt - what is in this TechDiag knowledge pack. Made By Tzahi Bocal. Data only - nothing in it is run.
 # TECHDIAG-UPDATE.exe installs a pack only when every file of it is here, by its size and SHA-256.
-PACK | TechDiag knowledge pack | 18/11/2026
-FILE | TechDiag/TECHDIAG-LIST.txt | 786138 | 9b8adef1ea7db6e5143c901bfbe20b4f1ecaafac7d5828cfc38b90f3ac13031b
-FILE | TechDiag/Knowledge/RULES-VENDOR.txt | 26706 | a536f5438a80e55b7b2f749dff46baa0e2c72bd0cad44368b25b7d8bd01c4542
+PACK | TechDiag knowledge pack | 24/11/2026
+FILE | TechDiag/TECHDIAG-LIST.txt | 786138 | 973f84edced67e2fcce1dd51bd51b7388fcced93c43e51dfcc8cf1aee51dfdfc
+FILE | TechDiag/Knowledge/RULES-VENDOR.txt | 31191 | f1847c80e18300809468b7691b8fb39b5e42b076680358621aebd1bdfc7f0e49
 FILE | TechDiag/Knowledge/TABLES.txt | 35873 | 6232167f8d228f8653b0b44cede8241fcbeb7f3344bd1593fc97f0ae04e6e52c
 FILE | TechDiag/Knowledge/DIAG-CODES.txt | 52809 | 96d21f66d182f5316228c646e2e08efcf8777049110d6fdc0aebc1df1732ae6d
 FILE | TechDiag/Knowledge/SOURCES.txt | 2270 | bf3a9ef63941d3d9a808d4cffc24100c9b0f21413a01e0ff6cc4e4f484b25180
 FILE | README-KNOWLEDGE.md | 1747 | 6d66d59019e3ebe14ce8a631489f25c54a0fbf3f98b6b0ffbe04b8a67db26cc9
-FILE | SHA256SUMS.txt | 580 | 0499bfcac641b3177012a6f717119b182ba98e686d7c0830a3853e5446acf1be
+FILE | SHA256SUMS.txt | 580 | f14518939973f92c987e07e9571b7d5b7b1fd09c1f77d8037996cc4821a0e5ed
