@@ -1,0 +1,14 @@
+# TechDiag - the PCs the manager is watching. Made By Tzahi Bocal.
+# Its place: <home>\TechDiag\Knowledge\WATCH.txt. It is data only - nothing in it is run.
+# A technician who checks a PC of this list sees the note first, before anything else:
+#   The manager is watching this PC since <date>: <note>
+# One line per PC. The key is the PC's service tag; for a PC with no service tag, the name TechDiag
+# files it under (NAME-<computer name>, as in the report's file name).
+#
+#   DATE  | the date of this file (DD/MM/YYYY)
+#   WATCH | <service tag or NAME-...> | <DD/MM/YYYY> | <the note for the technician>
+#
+# Example (remove the # to use it):
+# WATCH | 5CD1234XYZ | 12/11/2026 | Call the manager before any fix
+#
+DATE  | 29/11/2026

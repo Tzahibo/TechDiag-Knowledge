@@ -1,27 +1,44 @@
-# TechDiag - knowledge pack
+# TechDiag – חבילת הידע (29/11/2026)
 
-Data files for TechDiag, a read-only diagnostic tool for Windows 11 PCs of Dell and HP that do not start.
-Nothing here is a program and nothing here is run: plain text that TechDiag reads.
+החבילה הזאת היא "המוח" של TechDiag: קובצי נתונים שיושבים ליד התוכנה ואפשר להחליף אותם בלי להחליף את `TECHDIAG.exe`.
+הם נתונים בלבד, ושום דבר בהם לא מורץ.
+בגלל זה עדכון ידע לא דורש גרסה חדשה של התוכנה ולא סריקה חדשה שלה.
 
-- `TechDiag-Knowledge-<DD-MM-YYYY>.zip` - the pack. Put it beside `TECHDIAG-UPDATE.exe` and double-click the program:
-  it checks every file against `MANIFEST.txt` (size and SHA-256) and installs the knowledge.
-- `pack/` - the same files, unpacked, to read.
-- `PACK.txt` - one line that names the newest pack and its SHA-256. A `TECHDIAG-UPDATE.exe` that knows this place
-  reads it and downloads the pack by itself.
+## מה יש בחבילה
 
-What is in it: known problems of Windows updates and the update that fixes each, the builds of Windows 11 and their
-KB numbers, Windows error and stop codes, cases the makers themselves documented (Microsoft, Dell, HP, Intel) and the
-makers' diagnostic codes. Every line comes from the maker's own public page.
+| קובץ | מה הוא | מי משתמש בו |
+| --- | --- | --- |
+| `TechDiag\TECHDIAG-LIST.txt` | רשימת הבעיות הידועות, מספרי העדכונים והקודים (22/11/2026), ואיתה 354 גרסאות של Windows 11 עם מספר ה-KB שלהן (מהדף של Microsoft מ-19/11/2026), כל 379 קודי המסך הכחול שבטבלה הרשמית של Microsoft, בשמם הרשמי, קודי השגיאה של Windows Update, 2412 קודי שגיאה של Windows במילים של Microsoft עצמה (מהמפרט הפתוח MS-ERREF), 1438 קודי מצב של Windows (NTSTATUS, מאותו מפרט), 2501 קודי שגיאה מסוג HRESULT (מאותו מפרט), ו-39 שורות שאומרות מה רשום בפרמטר של קוד מסך כחול | כל גרסה של TechDiag; את שורות הפרמטרים קוראת רק גרסה שאחרי B1.15 (B1.15 סופרת אותן כשורות שלא נקראו) |
+| `TechDiag\Knowledge\RULES.txt` | החתימות של הארגון: תקלות שהארגון מכיר, כתנאים על עובדות (25/11/2026) | מגרסה B1.11 |
+| `TechDiag\Knowledge\RULES-VENDOR.txt` | מקרים שהיצרנים עצמם אישרו (HP, ‏Dell, ‏Microsoft): 22 כללים, לכל אחד מספר המסמך של היצרן (29/11/2026). כולם מועמדים: הם מוסיפים שורת "גם נראה" ולא משנים את התוצאה | מגרסה B1.14; גרסה קודמת לא פותחת את הקובץ |
+| `TechDiag\Knowledge\RULES-MAKER.txt` | מה שהיצרנים עצמם כותבים על בעיות ידועות (Microsoft, ‏Dell, ‏HP), ככללים בסטטוס MAKER ("היצרן אומר"): 6 כללים (29/11/2026) | מגרסה 4.1; גרסה קודמת לא פותחת את הקובץ |
+| `TechDiag\Knowledge\TABLES.txt` | טבלאות של היצרנים שכלל של יצרן לוקח מהן את הערך שמשווים אליו: ה-BIOS המינימלי לתעודות Secure Boot של 2023, של HP לפי משפחת BIOS ושל Dell לפי דגם (2 טבלאות, 674 שורות, 29/11/2026). עובדות בלבד, במילים שלנו | גרסה שאחרי B1.15; גרסה קודמת לא פותחת את הקובץ |
+| `TechDiag\Knowledge\DIAG-CODES.txt` | הקודים של Dell ושל HP ש-`TECHDIAG /code` מחפש: קודי בדיקת החומרה, ההבהובים של הנורות והצפצופים, ומה כל אחד אומר (17 טבלאות, 379 קודים, 18/11/2026). כל שורה במילים שלנו, עם המסמך של היצרן | גרסה שאחרי B1.15; גרסה קודמת לא פותחת את הקובץ |
+| `TechDiag\Knowledge\SOURCES.txt` | מאיפה `TECHDIAG-UPDATE.exe` מושך את הטבלאות של Microsoft: כתובת אחת לכל טבלה (13/11/2026) | `TECHDIAG-UPDATE.exe` בלבד; `TECHDIAG.exe` לא קורא אותו |
+| `TechDiag\Knowledge\WATCH.txt` | מחשבים שהמנהל רוצה שיעצרו לפני שנוגעים בהם (ריק) | מגרסה B1.11 |
+| `TECHDIAG-KNOWLEDGE-MANAGER.md` | הדף למנהל: איך מוסיפים חתימה ומחשב במעקב, ומה זה `TECHDIAG /code` | – |
 
-What is never in it: anything of an organization - no PC names, users, serial numbers, logs or internal rules.
+## איך מתקינים
 
-Lines under "added by the night watch" in the list were found and checked by an automatic nightly job: each is a
-CHECK (never a PROBLEM) with the update Microsoft names as the fix.
+מחלצים את ה-zip לתוך "הבית" של TechDiag: השורש של ה-YUMI, התיקייה `C:\tech`, או תיקיית הרשת.
+הקבצים נכנסים לבד למקומם תחת `TechDiag\`.
+קובץ `WATCH.txt` שכבר מילאת לא כדאי לדרוס: את הקבצים אפשר להעתיק גם אחד-אחד.
+דרך אחרת: שמים את ה-zip כמו שהוא ליד `TECHDIAG-UPDATE.exe`, ולוחצים פעמיים על `TECHDIAG-UPDATE.exe`.
+הוא בודק כל קובץ ומתקין את כולם, חוץ מ-`RULES.txt` ו-`WATCH.txt` שנשארים כמו שהם.
 
-## The program
+## איך יודעים שזה נקלט
 
-TechDiag itself - the program, its versions and how to run it - is in the repository `Tzahibo/TechDiag`
-(private): its Releases page holds every version. This pack was checked with TechDiag 4.0.1.
+- בדוח, בשורה `Mode`: `List: <תאריך>`, ואחריו `(built in)` כשהרשימה היא זו שבתוך התוכנה. אחרי העתקה של רשימה חדשה יותר התאריך משתנה והמילים `(built in)` נעלמות.
+- מגרסה B1.11: `TECHDIAG /knowledge` (לא צריך הרשאת מנהל, לא קורא כלום מהמחשב) מציג כל קובץ ידע, את התאריך שלו, כמה שורות נקראו, וכמה ביקורים מההיסטוריה כל חתימה הייתה תופסת.
 
-**בעברית:** כאן נמצאת תמיד חבילת הידע החדשה ביותר של TechDiag. מורידים את קובץ ה-zip, שמים אותו בתיקייה
-`TechDiag\Knowledge\Packs` שעל ה-USB ומריצים את `Update\TECHDIAG-UPDATE.exe`.
+## כללים
+
+- תאריך: לכל קובץ יש שורת `DATE`. רשימה או חתימה נכנסת לשימוש רק כשהתאריך שלה זהה או חדש מזה שבתוך התוכנה.
+- קובץ חתימות נכנס לשימוש כולו או בכלל לא: שורה אחת לא תקינה פוסלת את כל הקובץ, והדוח אומר זאת.
+- חתימה חדשה מתחילה תמיד כ-`CANDIDATE`: היא מופיעה רק כהערה, ולא משנה את התוצאה. היא הופכת ל-`CONFIRMED` רק אחרי שהמנהל אישר.
+- אין בקבצים שמות משתמשים, שמות שרתים או מספרים סידוריים, חוץ ממה שהמנהל כותב בעצמו ב-`WATCH.txt` – והוא נשאר אצלכם ולא עולה לשום מקום.
+
+## מתי היא מתעדכנת
+
+- פעם בחודש, אחרי עדכון האבטחה החודשי של Microsoft: הרשימה.
+- בכל פעם שמזהים תקלה חוזרת בארגון: חתימה חדשה.

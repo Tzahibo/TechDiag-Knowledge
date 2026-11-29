@@ -1,0 +1,85 @@
+# TechDiag - the rules built into TECHDIAG.exe (M7 K2). Made By Tzahi Bocal.
+# The format: v4/spec/v4new/RULES-FORMAT.md. After a change: python v4/tools/mk_rules_data.py
+# (writes v4/core/src/ts_rules_data.c) and a new build of TechDiag.
+# A newer file of the organization is <home>\TechDiag\Knowledge\RULES.txt (its rules are added; one
+# with the id of a rule here takes its place only when its date is newer).
+# CONFIRMED: only with a published source AND one proven run - a SOURCE line and a FIXRUN line of RULES-META.txt (SC3;
+# never a PROVEN line here: every TechDiag refuses a whole rules file with a line type it does not know), held by
+# tools/check_knowledge.py. Not in this file today: a released build refuses a whole RULES.txt with a SOURCE line, so a
+# rule to confirm moves to RULES-VENDOR.txt or waits for a build that reads them.
+DATE | 25/11/2026
+# The October 2026 boot problem (D74, OCT2026-SECURE-LAUNCH.md; ts_sig.c until K2) - a candidate.
+RULE | OCT26 | ALSO | CANDIDATE | 11/11/2026 | Possible October 2026 boot problem (not confirmed) - tell the IT team. | Tell the IT team. | the October 2026 boot problem - not read:
+NOTE | OCT26 | Not confirmed: read together here, as on PCs here that stopped at start in Oct-Nov 2026. The cause is not known.
+NOTE | OCT26 | On those PCs Windows was 26100.9711 or later.
+WHEN | OCT26 | secure_launch.on | IS | yes
+WHEN | OCT26 | bitlocker.suspended_now/bitlocker.suspended_before_last_restart | IS | yes
+WHEN | OCT26 | update.waiting | IS | yes
+WHEN | OCT26 | windows.build | IS | 26100
+WHEN | OCT26 | windows.ubr | GE | 9711
+# K11 (ruling 1 of qa/tasks/k11-rules-on-new-facts.md, 13/11/2026) - a hardware crash that repeats, by the part that
+# reported the hardware errors - four candidates. They take the place of HW-REPEAT of K8 (ruling 67), RETIRED in
+# IDS.txt: a rule's meaning never changes under its id.
+# Source: Microsoft Research, Nightingale, Douceur, Orgovan, "Cycles, Cells and Platters", EuroSys 2011 (about a
+# million consumer PCs, hardware of about 2008, never repeated): after one hardware-caused crash a second one from the
+# same part was far more likely.
+# K11b (the architect's rulings of 13/11/2026, qa/tasks/k11b-rules-rulings-and-vendor-cases.md item A1): a part rule
+# asks for an error that STOPPED the PC - the part counts hold errors the hardware fixed, which WHEA1 says are no
+# fault by themselves, and the study is about crashes. Each part rule: two or more blue screens of the report window,
+# one or more fatal hardware errors (hardware.error.fatal.count) and the part of the newest fatal one
+# (hardware.error.last.part). Its fourth condition, the part's own count, never changes when the rule holds (the
+# newest fatal error of a part is counted in that part).
+# HW-REPEAT-NOPART keeps the meaning of the old HW-REPEAT - two or more blue screens and hardware errors of Level 1-2
+# (hardware.error.count) - and holds when the newest fatal error is of none of the three parts: there is no fatal
+# one ("no", which NOT takes as holding), or it names no part (the value "unknown" - K11B-1, the architect,
+# 13/11/2026: until then that case was "not read", no rule of the family held and the technician got a Not checked
+# line in place of "run the hardware test"). So a PC shows ONE line of this family: a part's line when the newest
+# fatal error names the part, the general line otherwise.
+# The words: the architect's (K11b item A2). The rule date is new (the rules changed; they never went out).
+RULE | HW-REPEAT-CPU | ALSO | CANDIDATE | 14/11/2026 | More than one blue screen, and the processor reported a hardware error - run the hardware test. | Run the hardware test. If blue screens come back, send the PC for hardware repair. | the repeated blue screen check for the processor - not read:
+NOTE | HW-REPEAT-CPU | Not confirmed: a Microsoft study (2011, home PCs of 2008) found that a second hardware crash often follows the first, from the same part.
+NOTE | HW-REPEAT-CPU | Seen together - not proof that this part caused the blue screens.
+WHEN | HW-REPEAT-CPU | crash.bluescreen.count | GE | 2
+WHEN | HW-REPEAT-CPU | hardware.error.fatal.count | GE | 1
+WHEN | HW-REPEAT-CPU | hardware.error.last.part | IS | cpu
+WHEN | HW-REPEAT-CPU | hardware.error.cpu.count | GE | 1
+RULE | HW-REPEAT-MEMORY | ALSO | CANDIDATE | 14/11/2026 | More than one blue screen, and the memory reported a hardware error - run the memory test. | Run the memory test. If it fails, replace the memory. If blue screens come back, send the PC for hardware repair. | the repeated blue screen check for the memory - not read:
+NOTE | HW-REPEAT-MEMORY | Not confirmed: a Microsoft study (2011, home PCs of 2008) found that a second hardware crash often follows the first, from the same part.
+NOTE | HW-REPEAT-MEMORY | Seen together - not proof that this part caused the blue screens.
+WHEN | HW-REPEAT-MEMORY | crash.bluescreen.count | GE | 2
+WHEN | HW-REPEAT-MEMORY | hardware.error.fatal.count | GE | 1
+WHEN | HW-REPEAT-MEMORY | hardware.error.last.part | IS | memory
+WHEN | HW-REPEAT-MEMORY | hardware.error.memory.count | GE | 1
+RULE | HW-REPEAT-BUS | ALSO | CANDIDATE | 14/11/2026 | More than one blue screen, and a device inside the PC reported a hardware error - run the hardware test. | Run the hardware test. If blue screens come back, send the PC for hardware repair. | the repeated blue screen check for a device inside the PC - not read:
+NOTE | HW-REPEAT-BUS | Not confirmed: a Microsoft study (2011, home PCs of 2008) found that a second hardware crash often follows the first, from the same part.
+NOTE | HW-REPEAT-BUS | Seen together - not proof that this part caused the blue screens.
+WHEN | HW-REPEAT-BUS | crash.bluescreen.count | GE | 2
+WHEN | HW-REPEAT-BUS | hardware.error.fatal.count | GE | 1
+WHEN | HW-REPEAT-BUS | hardware.error.last.part | IS | bus
+WHEN | HW-REPEAT-BUS | hardware.error.bus.count | GE | 1
+RULE | HW-REPEAT-NOPART | ALSO | CANDIDATE | 14/11/2026 | More than one blue screen, and hardware errors were recorded - run the hardware test. | Run the hardware test. If blue screens come back, send the PC for hardware repair. | the repeated blue screen check - not read:
+NOTE | HW-REPEAT-NOPART | Not confirmed: a Microsoft study (2011, home PCs of 2008) found that a second hardware crash often follows the first, from the same part.
+NOTE | HW-REPEAT-NOPART | Seen together. TechDiag has no part to name for these hardware errors.
+WHEN | HW-REPEAT-NOPART | crash.bluescreen.count | GE | 2
+WHEN | HW-REPEAT-NOPART | hardware.error.count | GE | 1
+WHEN | HW-REPEAT-NOPART | hardware.error.last.part | NOT | cpu
+WHEN | HW-REPEAT-NOPART | hardware.error.last.part | NOT | memory
+WHEN | HW-REPEAT-NOPART | hardware.error.last.part | NOT | bus
+# SA (task card qa/tasks/sa-new-facts-2026.md, answer Q9 of the architect, 24/11/2026): an update that is half
+# installed - Tzahi's rule of 22/11/2026 (the plan he approved 24/11/2026 names it). A candidate: ALSO, never a
+# change of the result, until a back-test and Tzahi's approval (stage B). The conditions hold in both modes; the card's
+# conditions on update.waiting.count (Recovery only) and update.failed.count (different updates, not tries) were
+# dropped by the answer. The count reads pending.xml's Package_for_RollupFix identities (v4/knowledge/evidence/
+# sa-files.txt 1 - not proven in the field).
+# SA-F (qa/tasks/saf-new-facts-fixes.md, the architect after the review of 25/11/2026, R1, R13): the one real PC this
+# rule was written from held a ROLLBACK of a monthly update in pending.xml (Rollback="yes", the queue's own
+# -Rollback transaction of a Package_for_RollupFix), not two queued updates - the rule keeps its id and now reads the
+# rollback (update.pending_xml.rollback, sa-files.txt 1, not proven in the field). The count of monthly updates left the
+# rule (two queued updates were never seen in a real file; a checkpoint update beside a monthly one may make it 2 on a
+# healthy PC). R1: a candidate ALSO rule never contradicts the main finding's steps - its step names no repair (the
+# main advice for a waiting update, FIXCMD, is Tzahi's to change; ledger row SAF-FIXCMD). It never went out, so its
+# date stays the date of Tzahi's word.
+RULE | UPD-HALF-DONE | ALSO | CANDIDATE | 25/11/2026 | A monthly update did not finish installing, and Windows has not finished undoing it. | Tell the IT team that Windows is undoing a monthly update on this PC. | the half-done update check - not read:
+NOTE | UPD-HALF-DONE | Not confirmed: seen on one PC here (22/11/2026) that stopped at start after a restart. Windows may finish the undo by itself at the next start.
+WHEN | UPD-HALF-DONE | update.pending_xml | IS | yes
+WHEN | UPD-HALF-DONE | update.pending_xml.rollback | IS | yes

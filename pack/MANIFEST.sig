@@ -1,0 +1,4 @@
+untrusted comment: TechDiag knowledge pack
+RUTzE7mi2s4RP4pmvmFb+35cydjASJzgdxzHTR9rPiUp18hVNrbQzVu4Y5DQYQYAeGcLlD9nT90az1xQEQO0QIjH3vrZgceP+ww=
+trusted comment: techdiag-pack | TechDiag-Knowledge-29-11-2026.zip | 29/11/2026
+CdatBLLz9G497gTB920J1LZrwXXf8PQ7qtZQncIfvO3TUU0Ichk0a2bv7buyR2KDP6hxRfC7UTESbrZQOxuCAw==

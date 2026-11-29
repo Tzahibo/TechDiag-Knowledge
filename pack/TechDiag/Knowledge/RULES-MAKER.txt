@@ -1,0 +1,44 @@
+# RULES-MAKER.txt - the makers' statements as rules (task card SB1, design v4/spec/v4new/STAGE-B-DESIGN.md 2). Made By
+# Tzahi Bocal. Data only - nothing in it is run. Its place: <home>\TechDiag\Knowledge\RULES-MAKER.txt, read after
+# RULES-VENDOR.txt by the same reading rules (64 KB, the charset, used whole or not at all). The only file where the
+# status MAKER is allowed; a MAKER rule is held to v4/knowledge/MAKER-POLICY.txt (built into TECHDIAG.exe) by the engine
+# and by tools/check_knowledge.py (MK-1 .. MK-13). Never APPROVED (APPROVALS.txt holds no line for a MAKER id).
+# The track-1 block is written by the pipeline's generator only; the lines after it come through track-2 pull requests.
+DATE | 29/11/2026
+# ---- track 1 (written by pipeline/gen/mk_maker_rules.py - never by hand)
+RULE   | MSKU-5120998-648 | ALSO | MAKER | 29/11/2026 | Microsoft lists 1 known issue that began with update KB5120998 and is fixed by KB5127648. | Install KB5127648 or a newer update. | Microsoft's known issues of KB5120998 - not read:
+WHEN   | MSKU-5120998-648 | windows.build | IN | 26100; 26200
+WHEN   | MSKU-5120998-648 | windows.ubr | IN | 9278; 9445; 9457; 9550
+SOURCE | MSKU-5120998-648 | Microsoft | resolved-issues-windows-11-24h2 | 29/11/2026 | https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-11-24h2
+SOURCE | MSKU-5120998-648 | Microsoft | resolved-issues-windows-11-25h2 | 29/11/2026 | https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-11-25h2
+
+RULE   | MSKU-5120998-008 | ALSO | MAKER | 29/11/2026 | Microsoft lists 2 known issues that began with update KB5120998 and are fixed by KB5124008. | Install KB5124008 or a newer update. | Microsoft's known issues of KB5120998 - not read:
+WHEN   | MSKU-5120998-008 | windows.build | IN | 26100; 26200
+WHEN   | MSKU-5120998-008 | windows.ubr | IN | 9278
+SOURCE | MSKU-5120998-008 | Microsoft | resolved-issues-windows-11-24h2 | 29/11/2026 | https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-11-24h2
+SOURCE | MSKU-5120998-008 | Microsoft | resolved-issues-windows-11-25h2 | 29/11/2026 | https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-11-25h2
+
+RULE   | MSKU-5121003-008 | ALSO | MAKER | 29/11/2026 | Microsoft lists 1 known issue that began with update KB5121003 and is fixed by KB5124008. | Install KB5124008 or a newer update. | Microsoft's known issues of KB5121003 - not read:
+WHEN   | MSKU-5121003-008 | windows.build | IN | 26100; 26200
+WHEN   | MSKU-5121003-008 | windows.ubr | IN | 9168; 9278
+SOURCE | MSKU-5121003-008 | Microsoft | resolved-issues-windows-11-24h2 | 29/11/2026 | https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-11-24h2
+SOURCE | MSKU-5121003-008 | Microsoft | resolved-issues-windows-11-25h2 | 29/11/2026 | https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-11-25h2
+
+RULE   | MSKU-5095093-767 | ALSO | MAKER | 29/11/2026 | Microsoft lists 1 known issue that began with update KB5095093 and is fixed by KB5121767. | Install KB5121767 or a newer update. | Microsoft's known issues of KB5095093 - not read:
+WHEN   | MSKU-5095093-767 | windows.build | IN | 26100; 26200
+WHEN   | MSKU-5095093-767 | windows.ubr | IN | 8737; 8875
+SOURCE | MSKU-5095093-767 | Microsoft | resolved-issues-windows-11-24h2 | 29/11/2026 | https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-11-24h2
+SOURCE | MSKU-5095093-767 | Microsoft | resolved-issues-windows-11-25h2 | 29/11/2026 | https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-11-25h2
+
+RULE   | MSKU-5094126-093 | ALSO | MAKER | 29/11/2026 | Microsoft lists 1 known issue that began with update KB5094126 and is fixed by KB5095093. | Install KB5095093 or a newer update. | Microsoft's known issues of KB5094126 - not read:
+WHEN   | MSKU-5094126-093 | windows.build | IN | 26100; 26200
+WHEN   | MSKU-5094126-093 | windows.ubr | IN | 8655
+SOURCE | MSKU-5094126-093 | Microsoft | resolved-issues-windows-11-24h2 | 29/11/2026 | https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-11-24h2
+SOURCE | MSKU-5094126-093 | Microsoft | resolved-issues-windows-11-25h2 | 29/11/2026 | https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-11-25h2
+
+RULE   | MSKU-5079473-516 | ALSO | MAKER | 29/11/2026 | Microsoft lists 1 known issue that began with update KB5079473 and is fixed by KB5085516. | Install KB5085516 or a newer update. | Microsoft's known issues of KB5079473 - not read:
+WHEN   | MSKU-5079473-516 | windows.build | IN | 26100; 26200
+WHEN   | MSKU-5079473-516 | windows.ubr | IN | 8037
+SOURCE | MSKU-5079473-516 | Microsoft | resolved-issues-windows-11-24h2 | 29/11/2026 | https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-11-24h2
+SOURCE | MSKU-5079473-516 | Microsoft | resolved-issues-windows-11-25h2 | 29/11/2026 | https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-11-25h2
+# ---- end of track 1

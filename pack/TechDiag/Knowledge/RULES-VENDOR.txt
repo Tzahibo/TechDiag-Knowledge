@@ -6,7 +6,12 @@
 # The format: v4/spec/v4new/RULES-FORMAT.md (K6: IN, the version operators, SOURCE, REVIEW). Every rule is ALSO
 # and CANDIDATE: "this PC is on the vendor's affected list", never "this is the cause".
 # Every number is taken from research_notes/<the research of 12/11/2026>/ - the note is named above each rule.
-DATE | 24/11/2026
+# CONFIRMED (the roadmap's decision 1; tools/check_knowledge.py holds it): a rule is CONFIRMED only with a published
+# source AND one proven run - its SOURCE line (above) and a FIXRUN line of RULES-META.txt (SC3, RULES-FORMAT.md 2d)
+#   FIXRUN | <id> | <DD/MM/YYYY> | <build>, <LAB-<fault> or PC-<n>>, <the report file, with / not a backslash>
+# with Tzahi's words in v4/knowledge/APPROVALS.txt. No rule here is CONFIRMED. Never a PROVEN line in this file: every
+# TechDiag refuses a whole rules file with a line type it does not know.
+DATE | 29/11/2026
 
 # HP ish_14914515-14914500-16 (hp_ish_14914515_first_hand.md, read first-hand by the architect 12/11/2026): all HP
 # commercial notebooks, desktops and workstations, Windows 11 23H2 / 24H2 / 25H2, after the BIOS updates of early
@@ -204,8 +209,9 @@ REVIEW | DELL-NOKEK-PREC | 25/08/2027
 # certificates, as data - Knowledge\TABLES.txt (tools/mk_biostables.py); a rule takes its compare value from a table
 # (TVLT, RULES-FORMAT.md 2a), and an older TechDiag counts these two rules as newer than itself. The makers forbid
 # copying their text: every line here is TechDiag's own words, names the maker, and the SOURCE line names the document.
-# HP ish_13070353-13070429-16 "HP Business PCs - Prepare for new Windows Secure Boot certificates" (no date or version on
-# the page; the SOURCE date is the day it was read, 13/11/2026; hp-ish_13070353-prepare-secure-boot-certificates.md):
+# HP ish_13070353-13070429-16 "HP Business PCs - Prepare for new Windows Secure Boot certificates", version 8 of
+# 18/11/2026 (the SOURCE date; its table read again on 29/11/2026, hp-ish_13070353-version8-min-bios-table.md; until
+# then the SOURCE date was the day of the first read, 13/11/2026, when the page showed no date or version):
 # HP lists the first BIOS update (the minimum version) per platform and BIOS family; without it, HP says, Windows
 # cumulative updates do not add the new certificates. The key is the BIOS family (bios.family: the HP form of the BIOS
 # string), so a BIOS of any other form (Dell's, a consumer HP's) is read and not in the table - nothing is said.
@@ -213,8 +219,8 @@ RULE | HP-SB2023-BIOS | ALSO | CANDIDATE | 14/11/2026 | HP: this BIOS is older t
 NOTE | HP-SB2023-BIOS | HP: until the BIOS is updated, Windows updates do not add the 2023 Secure Boot certificates.
 NOTE | HP-SB2023-BIOS | HP: a PC that starts today can keep starting after the old certificates expire.
 WHEN | HP-SB2023-BIOS | bios.version | TVLT | HP-SB2023-MIN BY bios.family
-SOURCE | HP-SB2023-BIOS | HP | ish_13070353-13070429-16 | 13/11/2026 | https://support.hp.com/us-en/document/ish_13070353-13070429-16
-REVIEW | HP-SB2023-BIOS | 13/11/2027
+SOURCE | HP-SB2023-BIOS | HP | ish_13070353-13070429-16 | 18/11/2026 | https://support.hp.com/us-en/document/ish_13070353-13070429-16
+REVIEW | HP-SB2023-BIOS | 18/11/2027
 
 # Dell KB 000347876 "Microsoft 2011 Secure Boot Certificate Expiration", version 20, last modified 23/05/2026
 # (dell-000347876-full-min-bios-table.md, the whole table read in the browser on 13/11/2026): the minimum BIOS version

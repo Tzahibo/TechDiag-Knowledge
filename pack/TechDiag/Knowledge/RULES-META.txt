@@ -1,0 +1,17 @@
+# TechDiag - the rules' metadata (SC3, STAGE-C-DESIGN.md 4; the format: v4/spec/v4new/RULES-FORMAT.md 2d).
+# Made By Tzahi Bocal. Data only - nothing in it is run.
+# Built into TECHDIAG.exe by v4/tools/mk_rules_data.py (ts_rulesmeta_data.c) and shipped in the knowledge pack as
+# <home>\TechDiag\Knowledge\RULES-META.txt; a line of the home's file for an id and a type wins over the built-in ones.
+# Never a line of a rules file: a released TechDiag refuses a whole rules file with a line type it does not know.
+# Not whole or nothing: a line that is not right is not used and counted, the rest is used. Metadata never decides a
+# finding - TECHDIAG /knowledge shows it under each rule. Plain letters, digits, spaces and - . , _ | / ( ) : + ' only.
+#
+#   DATE   | DD/MM/YYYY
+#   STATE  | <rule id> | ACTIVE or WATCHED | DD/MM/YYYY | <why, 1-200 characters>                 at most one per id
+#   FALSE  | <rule id> | DD/MM/YYYY | lab, field or review | <what was seen, 1-200 characters>    at most five per id
+#   FIXRUN | <rule id> | DD/MM/YYYY | <build>, <LAB-<fault> or PC-<n>>, <the report file, with / not a backslash>
+#
+# A CONFIRMED rule needs a FIXRUN line here (its proven run - the architect's answer 11.6 of STAGE-C-DESIGN.md;
+# tools/check_knowledge.py holds it). A MAKER rule carries no metadata. A FALSE text never names a person or a PC.
+# No metadata yet.
+DATE | 25/11/2026

@@ -18,9 +18,11 @@
 #           with In Recovery: (or names FIXCMD) takes the place of FIXCMD; any
 #           other action is shown as a step in Windows.
 #   APP   | the name of the app | its version | PROBLEM or CHECK | what happens | what to do
+#           A known problem of one maker's PCs only is not written here: it is
+#           in TechDiag's own file LIST-MAKER.txt (its lines name the maker).
 #   CODE  | the code (0x and 8 digits) | what it means, in a few words
 #
-DATE  | 24/11/2026
+DATE  | 22/11/2026
 #
 # ---- Builds of Windows 11 24H2 (26100), 25H2 (26200) and 26H2 (26300), and of .NET
 # From Microsoft: Windows 11 release information and update history, 15/11/2026.
@@ -275,9 +277,14 @@ BUILD | 10.0.9363  | KB5127690
 # ---- Known problems of updates
 # Each one is confirmed by Microsoft (Windows release health) or by Dell, and
 # fixed in the update its action names.
-KB    | KB5083769  | PROBLEM | BitLocker asks for the recovery key on some Dell Alienware PCs | Install KB5089573 or a newer update
+# KB5083769 (BitLocker asks for the recovery key on some Dell Alienware PCs) moved on 19/11/2026 to
+# v4/knowledge/LIST-MAKER.txt, bound to the maker Dell and the model Alienware (S2-EG): a line of one
+# maker's PCs is not in this list - UPDREPORT and an older TechDiag raised it on every PC, and a line
+# that names a maker is one they cannot read.
+# KB5095093 (some Dell PCs with an Intel Innovation Platform Framework driver run slow) moved on 22/11/2026
+# to v4/knowledge/LIST-MAKER.txt, bound to the maker Dell (ST2-F ruling 9, UPD-R4): the same reason.
+# Its BUILD lines stay here.
 KB    | KB5089549  | CHECK   | Its install can fail with code 0x800F0922 when the EFI partition has little free space | Install KB5089573 or a newer update
-KB    | KB5095093  | CHECK   | Some Dell PCs with an Intel Innovation Platform Framework driver run slow | Install KB5121767 or a newer update
 KB    | KB5124008  | CHECK   | Domain sign-in (trust relationship), Remote Desktop or USB audio can fail | Install KB5132061 or a newer update
 KB    | KB5129195  | CHECK   | Domain sign-in can fail (trust relationship with the domain) | Install KB5124010 or a newer update
 KB    | KB5124010  | CHECK   | Apps that play Dolby Digital (AC-3) sound, or Remote Desktop, can fail | Install KB5132061 or a newer update
@@ -298,38 +305,73 @@ APP   | Dell SupportAssist Remediation | 5.5.16.0 | PROBLEM | This version cause
 APP   | Alienware SupportAssist Remediation | 5.5.16.0 | PROBLEM | This version causes blue screens | Update it to version 5.5.16.1 or later
 #
 # ---- Blue screen codes
-CODE  | 0x0000009F | a driver or power problem
-CODE  | 0x0000007E | a driver crashed
-CODE  | 0x0000001E | a driver crashed
-CODE  | 0x0000003B | a driver or system file crashed
-CODE  | 0x000000D1 | a driver used memory it should not
-CODE  | 0x0000000A | a driver or memory problem
-CODE  | 0x00000050 | a memory or driver problem
-CODE  | 0x0000001A | a memory problem - test the memory
-CODE  | 0x00000124 | a hardware error - CPU, memory or BIOS
-CODE  | 0x0000009C | a hardware error - CPU or memory
-CODE  | 0x00000101 | a CPU or BIOS problem
-CODE  | 0x00000133 | a driver or the disk did not answer in time
-CODE  | 0x000000EF | a part of Windows stopped - check the disk
-CODE  | 0x000000F4 | a part of Windows stopped - check the disk
-CODE  | 0x0000007B | Windows cannot reach the boot disk
-CODE  | 0x000000C2 | a driver problem
-CODE  | 0x00000139 | a driver or memory problem
-CODE  | 0x00000116 | the display driver stopped
-CODE  | 0x000000ED | Windows cannot open the boot disk - check the disk
-CODE  | 0xC000021A | a main part of Windows stopped - a damaged system file or update
-CODE  | 0x0000007A | data could not be read from the disk - check the disk
-CODE  | 0x00000077 | data could not be read from the disk - check the disk
-CODE  | 0x00000024 | a file system problem - check the disk
-CODE  | 0x00000154 | a disk or memory problem - check the disk
-CODE  | 0x0000012B | a memory hardware error - test the memory
-CODE  | 0x00000019 | a driver or memory problem
-CODE  | 0x0000004E | a memory or driver problem
-CODE  | 0x000000FE | a USB driver or device problem
-CODE  | 0x00000144 | a USB driver or device problem
-CODE  | 0x00000119 | the display driver or the graphics card
-CODE  | 0x000000EA | the display driver or the graphics card
-CODE  | 0x0000014F | a part of Windows or a driver did not answer at wake from sleep - a driver or BIOS problem
+# S2-E (E-18, 19/11/2026): each code by Microsoft's own bug-check name, in plain words - a name, not a
+# diagnosis. Source of each: Microsoft Learn, the code's own page "Bug Check <code>: <NAME>" (the names as
+# in "Bug check code reference", v4/knowledge/CODES-MS.txt).
+# Source: Microsoft Learn, Bug Check 0x9F: DRIVER_POWER_STATE_FAILURE
+CODE  | 0x0000009F | driver power state failure
+# Source: Microsoft Learn, Bug Check 0x7E: SYSTEM_THREAD_EXCEPTION_NOT_HANDLED
+CODE  | 0x0000007E | system thread exception not handled
+# Source: Microsoft Learn, Bug Check 0x1E: KMODE_EXCEPTION_NOT_HANDLED
+CODE  | 0x0000001E | kernel mode exception not handled
+# Source: Microsoft Learn, Bug Check 0x3B: SYSTEM_SERVICE_EXCEPTION
+CODE  | 0x0000003B | system service exception
+# Source: Microsoft Learn, Bug Check 0xD1: DRIVER_IRQL_NOT_LESS_OR_EQUAL
+CODE  | 0x000000D1 | driver IRQL not less or equal
+# Source: Microsoft Learn, Bug Check 0xA: IRQL_NOT_LESS_OR_EQUAL
+CODE  | 0x0000000A | IRQL not less or equal
+# Source: Microsoft Learn, Bug Check 0x50: PAGE_FAULT_IN_NONPAGED_AREA
+CODE  | 0x00000050 | page fault in nonpaged area
+# Source: Microsoft Learn, Bug Check 0x1A: MEMORY_MANAGEMENT
+CODE  | 0x0000001A | memory management
+# Source: Microsoft Learn, Bug Check 0x124: WHEA_UNCORRECTABLE_ERROR
+CODE  | 0x00000124 | WHEA uncorrectable error
+# Source: Microsoft Learn, Bug Check 0x9C: MACHINE_CHECK_EXCEPTION
+CODE  | 0x0000009C | machine check exception
+# Source: Microsoft Learn, Bug Check 0x101: CLOCK_WATCHDOG_TIMEOUT
+CODE  | 0x00000101 | clock watchdog timeout
+# Source: Microsoft Learn, Bug Check 0x133: DPC_WATCHDOG_VIOLATION
+CODE  | 0x00000133 | DPC watchdog violation
+# Source: Microsoft Learn, Bug Check 0xEF: CRITICAL_PROCESS_DIED
+CODE  | 0x000000EF | critical process died
+# Source: Microsoft Learn, Bug Check 0xF4: CRITICAL_OBJECT_TERMINATION
+CODE  | 0x000000F4 | critical object termination
+# Source: Microsoft Learn, Bug Check 0x7B: INACCESSIBLE_BOOT_DEVICE
+CODE  | 0x0000007B | inaccessible boot device
+# Source: Microsoft Learn, Bug Check 0xC2: BAD_POOL_CALLER
+CODE  | 0x000000C2 | bad pool caller
+# Source: Microsoft Learn, Bug Check 0x139: KERNEL_SECURITY_CHECK_FAILURE
+CODE  | 0x00000139 | kernel security check failure
+# Source: Microsoft Learn, Bug Check 0x116: VIDEO_TDR_FAILURE
+CODE  | 0x00000116 | video TDR failure
+# Source: Microsoft Learn, Bug Check 0xED: UNMOUNTABLE_BOOT_VOLUME
+CODE  | 0x000000ED | unmountable boot volume
+# CHECK-SOURCE: 0xC000021A - the reference table names it WINLOGON_FATAL_ERROR, its own page STATUS_SYSTEM_PROCESS_TERMINATED; the words below are the architect's (S2-EF ruling 7, 19/11/2026) - the monthly update's owner reads the page first-hand and verifies them
+CODE  | 0xC000021A | a system process ended (status system process terminated)
+# Source: Microsoft Learn, Bug Check 0x7A: KERNEL_DATA_INPAGE_ERROR
+CODE  | 0x0000007A | kernel data inpage error
+# Source: Microsoft Learn, Bug Check 0x77: KERNEL_STACK_INPAGE_ERROR
+CODE  | 0x00000077 | kernel stack inpage error
+# Source: Microsoft Learn, Bug Check 0x24: NTFS_FILE_SYSTEM
+CODE  | 0x00000024 | NTFS file system
+# Source: Microsoft Learn, Bug Check 0x154: UNEXPECTED_STORE_EXCEPTION
+CODE  | 0x00000154 | unexpected store exception
+# Source: Microsoft Learn, Bug Check 0x12B: FAULTY_HARDWARE_CORRUPTED_PAGE
+CODE  | 0x0000012B | faulty hardware corrupted page
+# Source: Microsoft Learn, Bug Check 0x19: BAD_POOL_HEADER
+CODE  | 0x00000019 | bad pool header
+# Source: Microsoft Learn, Bug Check 0x4E: PFN_LIST_CORRUPT
+CODE  | 0x0000004E | PFN list corrupt
+# Source: Microsoft Learn, Bug Check 0xFE: BUGCODE_USB_DRIVER
+CODE  | 0x000000FE | bug code USB driver
+# Source: Microsoft Learn, Bug Check 0x144: BUGCODE_USB3_DRIVER
+CODE  | 0x00000144 | bug code USB3 driver
+# Source: Microsoft Learn, Bug Check 0x119: VIDEO_SCHEDULER_INTERNAL_ERROR
+CODE  | 0x00000119 | video scheduler internal error
+# Source: Microsoft Learn, Bug Check 0xEA: THREAD_STUCK_IN_DEVICE_DRIVER
+CODE  | 0x000000EA | thread stuck in device driver
+# Source: Microsoft Learn, Bug Check 0x14F: PDC_WATCHDOG_TIMEOUT
+CODE  | 0x0000014F | PDC watchdog timeout
 #
 # ---- Update codes
 CODE  | 0x800F0922 | not enough room on the EFI partition, or no connection to the update server
@@ -365,10 +407,12 @@ CODE  | 0x80242016 | the update did not finish after the restart
 CODE  | 0x80246007 | the update was not downloaded
 CODE  | 0x8024200D | the download was not complete
 #
-# ---- table builds | ms-release-info | 13/11/2026
+# ---- table builds | ms-release-info | 19/11/2026
 # The builds of Windows 11 and their KB numbers (added by the knowledge pack). Facts only - no sentence of the page.
 # The builds and their KB numbers: Microsoft, "Windows 11 - release information"
-# (learn.microsoft.com/windows/release-health/windows11-release-information), page updated 13/11/2026, read 15/11/2026.
+# (learn.microsoft.com/windows/release-health/windows11-release-information), page updated 19/11/2026, read 29/11/2026.
+BUILD | 26300.10075 | KB5132057
+BUILD | 28000.3620 | KB5132265
 BUILD | 28000.3501 | KB5132059
 BUILD | 28000.3365 | KB5127653
 BUILD | 28000.3237 | KB5134134
@@ -390,6 +434,7 @@ BUILD | 28000.1764 | KB5079489
 BUILD | 28000.1719 | KB5079466
 BUILD | 28000.1643 | KB5077239
 BUILD | 28000.1575 | KB5077179
+BUILD | 26200.10075 | KB5132057
 BUILD | 26100.4066 | KB5061977
 BUILD | 26100.4061 | KB5058411
 BUILD | 26100.3915 | KB5055627
