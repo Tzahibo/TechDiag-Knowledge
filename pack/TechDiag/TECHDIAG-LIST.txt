@@ -7536,7 +7536,7 @@ CODE  | 0xC02625D7 | The Direct3D (D3D) device's GDI display device no longer ex
 CODE  | 0xC02625D9 | The monitor's VCP Version (0xDF) VCP code returned an invalid version value (ERROR_GRAPHICS_MCA_INVALID_VCP_VERSION)
 CODE  | 0xC02625DA | The monitor does not comply with the Monitor Control Command Set (MCCS) specification it claims to support (ERROR_GRAPHICS_MCA_MONITOR_VIOLATES_MCCS_SPECIFICATION)
 #
-# ---- table param | pack | 13/11/2026
+# ---- table param | pack | 02/12/2026
 # What a parameter of a stop code is, where Microsoft documents it (added by the knowledge pack): a
 # Windows status code (its words are a CODE line above), or a value the page lists (TechDiag's own words).
 # The source, read first-hand page by page: Microsoft Learn, "Bug check code reference" and the page of each stop

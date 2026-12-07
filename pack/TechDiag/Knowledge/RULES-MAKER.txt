@@ -4,7 +4,7 @@
 # status MAKER is allowed; a MAKER rule is held to v4/knowledge/MAKER-POLICY.txt (built into TECHDIAG.exe) by the engine
 # and by tools/check_knowledge.py (MK-1 .. MK-13). Never APPROVED (APPROVALS.txt holds no line for a MAKER id).
 # The track-1 block is written by the pipeline's generator only; the lines after it come through track-2 pull requests.
-DATE | 29/11/2026
+DATE | 06/12/2026
 # ---- track 1 (written by pipeline/gen/mk_maker_rules.py - never by hand)
 RULE   | MSKU-5120998-648 | ALSO | MAKER | 29/11/2026 | Microsoft lists 1 known issue that began with update KB5120998 and is fixed by KB5127648. | Install KB5127648 or a newer update. | Microsoft's known issues of KB5120998 - not read:
 WHEN   | MSKU-5120998-648 | windows.build | IN | 26100; 26200
@@ -42,3 +42,102 @@ WHEN   | MSKU-5079473-516 | windows.ubr | IN | 8037
 SOURCE | MSKU-5079473-516 | Microsoft | resolved-issues-windows-11-24h2 | 29/11/2026 | https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-11-24h2
 SOURCE | MSKU-5079473-516 | Microsoft | resolved-issues-windows-11-25h2 | 29/11/2026 | https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-11-25h2
 # ---- end of track 1
+# ---- track 2: Microsoft's documented fix per update error code and per stop code (task card KB1, 01/12/2026)
+RULE | MSMK-1 | CHECK | MAKER | 01/12/2026 | Microsoft: this install error code means the Windows component store is damaged. | In Windows as administrator, run Microsoft's RestoreHealth repair, then the system file scan (scannow). Restart and install the update again. | Microsoft's meaning of the install error code - not read:
+WHEN | MSMK-1 | update.last_failed.code | IN | 0x800f081f; 0x800f0831; 0x80073701; 0x8007371b; 0x80070570; 0x800f0825
+SOURCE | MSMK-1 | Microsoft | Common Windows Update errors | 12/02/2026 | https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/common-windows-update-errors
+RULE | MSMK-2 | CHECK | MAKER | 01/12/2026 | Microsoft: this install error code means the update that was downloaded is not valid or is damaged. | Download the update again, then install it. | Microsoft's meaning of the install error code - not read:
+WHEN | MSMK-2 | update.last_failed.code | IN | 0X8007000D
+SOURCE | MSMK-2 | Microsoft | Common Windows Update errors | 12/02/2026 | https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/common-windows-update-errors
+RULE | MSMK-3 | CHECK | MAKER | 01/12/2026 | Microsoft: this install error code means a Group Policy keeps the TrustedInstaller service on Manual, so pending update work cannot finish. | Tell the IT team: Microsoft says the policy must set TrustedInstaller to Automatic. Then restart the PC. | Microsoft's meaning of the install error code - not read:
+WHEN | MSMK-3 | update.last_failed.code | IN | 0x80070bc9
+SOURCE | MSMK-3 | Microsoft | Common Windows Update errors | 12/02/2026 | https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/common-windows-update-errors
+RULE | MSMK-4 | CHECK | MAKER | 01/12/2026 | Microsoft: this install error code means the PC could not reach its update source - the network, a proxy or a firewall. | Tell the IT team who run the network and the update server, and give them the code. | Microsoft's meaning of the install error code - not read:
+WHEN | MSMK-4 | update.last_failed.code | IN | 0x8024401B; 0x80244022; 0x80072EE2; 0x80072EFD; 0x80072EFE; 0x80D02002; 0x80200053
+SOURCE | MSMK-4 | Microsoft | Common Windows Update errors | 12/02/2026 | https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/common-windows-update-errors
+RULE | MSMK-5 | CHECK | MAKER | 01/12/2026 | Microsoft: this install error code means the update could not reach a path it needs, or was refused access to it. | Open the newest CBS.log in the CBS folder of the Windows Logs folder. Search it for the word error at the time of the failure and read the lines above. | Microsoft's meaning of the install error code - not read:
+WHEN | MSMK-5 | update.last_failed.code | IN | 0x80070003; 0x80070005
+SOURCE | MSMK-5 | Microsoft | Common Windows Update errors | 12/02/2026 | https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/common-windows-update-errors
+RULE | MSMK-6 | CHECK | MAKER | 01/12/2026 | Microsoft: this error code is ERROR_DISK_FULL - the disk is full and needs more free space. | Free space on the Windows drive, then install the update again. | Microsoft's meaning of the install error code - not read:
+WHEN | MSMK-6 | update.last_failed.code | IN | 0x80070070
+SOURCE | MSMK-6 | Microsoft | Windows 10 upgrade error codes | 12/02/2026 | https://learn.microsoft.com/en-us/troubleshoot/windows-client/setup-upgrade-and-drivers/windows-10-upgrade-error-codes
+RULE | MSMK-7 | CHECK | MAKER | 01/12/2026 | Microsoft: with this install error code the most common reason is security software (antivirus) that blocks the files of the update. | Tell the IT team and give them the code. Microsoft says the newest CBS.log names the file that was blocked. | Microsoft's meaning of the install error code - not read:
+WHEN | MSMK-7 | update.last_failed.code | IN | 0x80070020; 0x80240022
+SOURCE | MSMK-7 | Microsoft | Common Windows Update errors | 12/02/2026 | https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/common-windows-update-errors
+RULE | MSMK-11 | CHECK | MAKER | 01/12/2026 | Microsoft: stop code 0x7B means Windows lost access to its system partition while it started. | If a disk, a disk controller or the controller mode in the BIOS (such as AHCI) changed lately, put it back as it was. | Microsoft's meaning of the stop code - not read:
+WHEN | MSMK-11 | crash.codes | HAS | 0x0000007B
+SOURCE | MSMK-11 | Microsoft | Bug Check 0x7B | 22/02/2023 | https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x7b--inaccessible-boot-device
+RULE | MSMK-12 | CHECK | MAKER | 01/12/2026 | Microsoft: stop code 0x133 is in general driver code that did not finish its work in time. | If the error report names a driver, look for an update of that driver. | Microsoft's meaning of the stop code - not read:
+WHEN | MSMK-12 | crash.codes | HAS | 0x00000133
+SOURCE | MSMK-12 | Microsoft | Bug Check 0x133 | 14/03/2022 | https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x133-dpc-watchdog-violation
+RULE | MSMK-13 | CHECK | MAKER | 01/12/2026 | Microsoft: stop code 0x124 means a hardware error that could not be corrected - Microsoft names heat, memory and the processor. | Check that the fans work and nothing is overclocked. Then run the memory test of the hardware test. | Microsoft's meaning of the stop code - not read:
+WHEN | MSMK-13 | crash.codes | HAS | 0x00000124
+SOURCE | MSMK-13 | Microsoft | Bug Check 0x124 | 12/12/2022 | https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x124---whea-uncorrectable-error
+RULE | MSMK-14 | CHECK | MAKER | 01/12/2026 | Microsoft: stop code 0x1A means a severe error of memory management. | Run the memory test of the hardware test, or Windows Memory Diagnostic. | Microsoft's meaning of the stop code - not read:
+WHEN | MSMK-14 | crash.codes | HAS | 0x0000001A
+SOURCE | MSMK-14 | Microsoft | Bug Check 0x1A | 06/04/2023 | https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x1a--memory-management
+RULE | MSMK-15 | CHECK | MAKER | 01/12/2026 | Microsoft: stop code 0x7E means a system thread raised an exception that was not handled. | If the error report names a driver, update or remove that driver. | Microsoft's meaning of the stop code - not read:
+WHEN | MSMK-15 | crash.codes | HAS | 0x0000007E
+SOURCE | MSMK-15 | Microsoft | Bug Check 0x7E | 08/12/2022 | https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x7e--system-thread-exception-not-handled
+RULE | MSMK-16 | CHECK | MAKER | 01/12/2026 | Microsoft: stop code 0xD1 is usually a driver that used a wrong memory address. | If the error report names a driver, update or remove that driver. | Microsoft's meaning of the stop code - not read:
+WHEN | MSMK-16 | crash.codes | HAS | 0x000000D1
+SOURCE | MSMK-16 | Microsoft | Bug Check 0xD1 | 14/03/2022 | https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0xd1--driver-irql-not-less-or-equal
+RULE | MSMK-17 | CHECK | MAKER | 01/12/2026 | Microsoft: stop code 0xA usually comes after a faulty driver, system service or BIOS was installed. | Find the driver or service installed last and remove or update it. Then run the hardware test. | Microsoft's meaning of the stop code - not read:
+WHEN | MSMK-17 | crash.codes | HAS | 0x0000000A
+SOURCE | MSMK-17 | Microsoft | Bug Check 0xA | 08/12/2022 | https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0xa--irql-not-less-or-equal
+RULE | MSMK-18 | CHECK | MAKER | 01/12/2026 | Microsoft: stop code 0x9F means a driver is in a power state that is not consistent or not valid. | Update the driver of a device that Device Manager marks with an exclamation mark. Microsoft also says to turn power saving off for a while. | Microsoft's meaning of the stop code - not read:
+WHEN | MSMK-18 | crash.codes | HAS | 0x0000009F
+SOURCE | MSMK-18 | Microsoft | Bug Check 0x9F | 27/07/2022 | https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x9f--driver-power-state-failure
+RULE | MSMK-19 | CHECK | MAKER | 01/12/2026 | Microsoft: this stop code means Winlogon or CSRSS stopped - most often because of a third-party app. | Remove the app, driver or service installed last, then ask its maker for an update. | Microsoft's meaning of the stop code - not read:
+WHEN | MSMK-19 | crash.codes | HAS | 0xC000021A
+SOURCE | MSMK-19 | Microsoft | Bug Check 0xC000021A | 12/09/2019 | https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0xc000021a--winlogin-fatal-error
+RULE | MSMK-20 | CHECK | MAKER | 01/12/2026 | Microsoft: stop code 0x7A means Windows failed to read kernel data that it had put in the paging file. | Back up the data first. Then run the disk test and the memory test of the hardware test. | Microsoft's meaning of the stop code - not read:
+WHEN | MSMK-20 | crash.codes | HAS | 0x0000007A
+SOURCE | MSMK-20 | Microsoft | Bug Check 0x7A | 24/02/2023 | https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x7a--kernel-data-inpage-error
+RULE | MSMK-21 | CHECK | MAKER | 01/12/2026 | Microsoft: stop code 0x77 means Windows failed to read kernel stack data that it had put in the paging file. | Back up the data first. Then run the memory test and the disk test of the hardware test. | Microsoft's meaning of the stop code - not read:
+WHEN | MSMK-21 | crash.codes | HAS | 0x00000077
+SOURCE | MSMK-21 | Microsoft | Bug Check 0x77 | 23/05/2017 | https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x77--kernel-stack-inpage-error
+RULE | MSMK-22 | CHECK | MAKER | 02/12/2026 | Microsoft: stop code 0x7C means Windows found an error in a network driver. | If the error report names a network driver, update or remove that driver. | Microsoft's meaning of the stop code - not read:
+WHEN | MSMK-22 | crash.codes | HAS | 0x0000007C
+SOURCE | MSMK-22 | Microsoft | Bug Check 0x7C | 23/05/2017 | https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0x7c--bugcode-ndis-driver
+RULE | MSMK-23 | CHECK | MAKER | 02/12/2026 | Microsoft: 0xC1900101 is the general code of an upgrade that was rolled back - it usually means an incompatible driver. | If Windows Setup's log names a driver, update or remove that driver. Then do a clean boot and start the upgrade again. | Microsoft's meaning of the upgrade's error code - not read:
+WHEN | MSMK-23 | upgrade.result_code | IS | 0xC1900101
+SOURCE | MSMK-23 | Microsoft | Windows 10 upgrade resolution procedures | 12/02/2026 | https://learn.microsoft.com/en-us/troubleshoot/windows-client/setup-upgrade-and-drivers/windows-10-upgrade-resolution-procedures
+RULE | MSMK-24 | CHECK | MAKER | 02/12/2026 | Microsoft: with this upgrade error code a device driver stopped responding or is out of date. | Disconnect every device but the mouse, keyboard and display. Update the device drivers, then start the upgrade again. | Microsoft's meaning of the upgrade's extend code - not read:
+WHEN | MSMK-24 | upgrade.result_code | IS | 0xC1900101
+WHEN | MSMK-24 | upgrade.extend_code | IN | 0x2000C; 0x30018
+SOURCE | MSMK-24 | Microsoft | Windows 10 upgrade resolution procedures | 12/02/2026 | https://learn.microsoft.com/en-us/troubleshoot/windows-client/setup-upgrade-and-drivers/windows-10-upgrade-resolution-procedures
+RULE | MSMK-25 | CHECK | MAKER | 02/12/2026 | Microsoft: with this upgrade error code the display driver may be the problem. | Disconnect every device but the mouse, keyboard and display. Update or uninstall the display driver, then start the upgrade again. | Microsoft's meaning of the upgrade's extend code - not read:
+WHEN | MSMK-25 | upgrade.result_code | IS | 0xC1900101
+WHEN | MSMK-25 | upgrade.extend_code | IS | 0x3000D
+SOURCE | MSMK-25 | Microsoft | Windows 10 upgrade resolution procedures | 12/02/2026 | https://learn.microsoft.com/en-us/troubleshoot/windows-client/setup-upgrade-and-drivers/windows-10-upgrade-resolution-procedures
+RULE | MSMK-26 | CHECK | MAKER | 02/12/2026 | Microsoft: event 1801 means the new Secure Boot certificates were updated but are not yet applied to the firmware of this PC. | Keep the monthly updates of Windows installing and restart the PC. Microsoft logs event 1808 when the update is done - if 1801 stays, tell the IT team. | Microsoft's meaning of the Secure Boot event - not read:
+WHEN | MSMK-26 | tpm_wmi.last_event | IS | 1801
+SOURCE | MSMK-26 | Microsoft | KB5016061 | 02/06/2026 | https://support.microsoft.com/en-us/topic/secure-boot-db-and-dbx-variable-update-events-37e47cf8-608b-4a87-8175-bdead630eb69
+RULE | MSMK-27 | CHECK | MAKER | 02/12/2026 | Microsoft: event 1796 means the Secure Boot update hit an error. Windows tries it again at the next restart. | Restart the PC. If event 1796 comes again, tell the IT team and give them the error code of the event. | Microsoft's meaning of the Secure Boot event - not read:
+WHEN | MSMK-27 | tpm_wmi.last_error_event | IS | 1796
+WHEN | MSMK-27 | tpm_wmi.last_event | IN | 1796; 1801
+SOURCE | MSMK-27 | Microsoft | KB5016061 | 02/06/2026 | https://support.microsoft.com/en-us/topic/secure-boot-db-and-dbx-variable-update-events-37e47cf8-608b-4a87-8175-bdead630eb69
+RULE | MSMK-28 | CHECK | MAKER | 02/12/2026 | Microsoft: event 1802 means the Secure Boot update was blocked by a known firmware issue of this PC. | Tell the IT team: Microsoft says to ask the PC's maker for a firmware update. | Microsoft's meaning of the Secure Boot event - not read:
+WHEN | MSMK-28 | tpm_wmi.last_error_event | IS | 1802
+WHEN | MSMK-28 | tpm_wmi.last_event | IN | 1802; 1801
+SOURCE | MSMK-28 | Microsoft | KB5016061 | 02/06/2026 | https://support.microsoft.com/en-us/topic/secure-boot-db-and-dbx-variable-update-events-37e47cf8-608b-4a87-8175-bdead630eb69
+# ---- ENG2C ruling 5 (02/12/2026): Microsoft's meaning of a deployment step's code (the task sequence's own log,
+#      FACTS.md rows 164-168) - always for the deployment team, never a technician repair
+RULE | MSMK-29 | CHECK | MAKER | 02/12/2026 | Microsoft: with code 0x87D00269 the PC could not communicate with the management point of the deployment. | Give the deployment team this report: Microsoft says to check the management point's website - a custom website needs its default document, and no HTTP redirection. | Microsoft's meaning of the deployment step's code for the management point - not read:
+WHEN | MSMK-29 | deploy.failed.code | IS | 0x87D00269
+SOURCE | MSMK-29 | Microsoft | Troubleshoot the Install Application task sequence step | 30/03/2026 | https://learn.microsoft.com/en-us/troubleshoot/mem/configmgr/os-deployment/troubleshoot-install-application-step
+RULE | MSMK-30 | CHECK | MAKER | 02/12/2026 | Microsoft: with the Windows PE of the ADK for Windows 11 (build 22000) the Pre-provision BitLocker step can fail to take ownership of the TPM - a known issue. | Give the deployment team this report: Microsoft's workaround is a Run Command Line step before Pre-provision BitLocker that sets OSManagedAuthLevel to 2 - later ADK releases are not affected. | Microsoft's known issue of the Pre-provision BitLocker step - not read:
+WHEN | MSMK-30 | deploy.failed.kind | IS | bitlocker
+WHEN | MSMK-30 | deploy.failed.code | IS | 0x80070002
+WHEN | MSMK-30 | winpe.build | IS | 22000
+SOURCE | MSMK-30 | Microsoft | Support for the Windows ADK | 22/10/2026 | https://learn.microsoft.com/en-us/intune/configmgr/core/plan-design/configs/support-for-windows-adk
+RULE | MSMK-31 | CHECK | MAKER | 02/12/2026 | Microsoft: access denied (0x80070005) at the Setup Windows and ConfigMgr step comes from a custom SetupComplete.cmd file in the image or copied before the step. | Give the deployment team this report: Microsoft says to remove the custom SetupComplete.cmd file. | Microsoft's cause of access denied at Setup Windows and ConfigMgr - not read:
+WHEN | MSMK-31 | deploy.failed.kind | IS | setup
+WHEN | MSMK-31 | deploy.failed.code | IS | 0x80070005
+SOURCE | MSMK-31 | Microsoft | An OSD task sequence fails with error 80070005 | 30/03/2026 | https://learn.microsoft.com/en-us/troubleshoot/mem/configmgr/os-deployment/osd-task-sequence-fails-error-80070005
+# ---- DLMK-1: drafted by the Mac's local model from finding 'PAGE:000436061' (rule.py, 06/12/2026), checked by knowledge-track2
+RULE | DLMK-1 | ALSO | MAKER | 06/12/2026 | Dell: the KB5074109 hotfix can leave a machine frozen or showing a blue screen STOP error, though not every machine fails. | Back up the data and keep the power connected, then run Windows Update and install KB5077181. Open Winver afterwards to confirm the build is 26200.7840 or 26100.7840 or newer. | Dell's notice 000436061 - not read:
+WHEN | DLMK-1 | pc.maker | IS | Dell
+WHEN | DLMK-1 | update.lcu.installed | IN | 26200.7623; 26100.7623
+SOURCE | DLMK-1 | Dell | 000436061 | 24/05/2026 | https://www.dell.com/support/kbdoc/en-us/000436061
