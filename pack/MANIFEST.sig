@@ -1,4 +1,4 @@
 untrusted comment: TechDiag knowledge pack
-RUTzE7mi2s4RPwv0CGKBQMmITvIZ3JBgkzULkdOBEycwvQE8mbmICAWOOXzBbSqJt8x0KYuQsd9eXRj8qdKel8nmfeL0eaRKvAI=
-trusted comment: techdiag-pack | TechDiag-Knowledge-06-12-2026.zip | 06/12/2026
-8jXnGM6ysyApN8BOeiK4ubK9FLtIhVMkuY1IGP0ohzbfzJHdbtH37ZGy73/X3z0eQWnxaBV3MxgUxmbvzfv0AQ==
+RUTzE7mi2s4RP1BSSvYUkFn8stD+HscdzZo1ITKy3ZmPAMZdRRUw4I+X2N0TL6MC4pFBlf5wrI2V2r++5Syru/r/X3Ev8oC1HQk=
+trusted comment: techdiag-pack | TechDiag-Knowledge-09-12-2026.zip | 09/12/2026
+qOhQkUxq0e+0SnQlzyXDImlupZLrBDGEXsZ67/ONBpXFnX7d3GGKcbTIcfOAVtS2Bqe7oFZTRkj2hmszyIvgAg==
