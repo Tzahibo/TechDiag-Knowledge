@@ -4,8 +4,15 @@
 # status MAKER is allowed; a MAKER rule is held to v4/knowledge/MAKER-POLICY.txt (built into TECHDIAG.exe) by the engine
 # and by tools/check_knowledge.py (MK-1 .. MK-13). Never APPROVED (APPROVALS.txt holds no line for a MAKER id).
 # The track-1 block is written by the pipeline's generator only; the lines after it come through track-2 pull requests.
-DATE | 09/12/2026
+DATE | 17/12/2026
 # ---- track 1 (written by pipeline/gen/mk_maker_rules.py - never by hand)
+RULE   | MSKU-5135566-899 | ALSO | MAKER | 17/12/2026 | Microsoft lists 1 known issue that began with update KB5135566 and is fixed by KB5143899. | Install KB5143899 or a newer update. | Microsoft's known issues of KB5135566 - not read:
+WHEN   | MSKU-5135566-899 | windows.build | IN | 26100; 26200; 26300
+WHEN   | MSKU-5135566-899 | windows.ubr | IN | 10248; 10251
+SOURCE | MSKU-5135566-899 | Microsoft | resolved-issues-windows-11-24h2 | 17/12/2026 | https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-11-24h2
+SOURCE | MSKU-5135566-899 | Microsoft | resolved-issues-windows-11-25h2 | 17/12/2026 | https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-11-25h2
+SOURCE | MSKU-5135566-899 | Microsoft | resolved-issues-windows-11-26h2 | 17/12/2026 | https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-11-26h2
+
 RULE   | MSKU-5132061-566 | ALSO | MAKER | 09/12/2026 | Microsoft lists 1 known issue that began with update KB5132061 and is fixed by KB5135566. | Install KB5135566 or a newer update. | Microsoft's known issues of KB5132061 - not read:
 WHEN   | MSKU-5132061-566 | windows.build | IN | 26100
 WHEN   | MSKU-5132061-566 | windows.ubr | IN | 9974
